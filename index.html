@@ -1,0 +1,404 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Pesquisa de Audiência · Método M.E.N.T.E.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2307111f'/%3E%3Cpath d='M32 12C32 12 20 28 20 37a12 12 0 0 0 24 0C44 28 32 12 32 12Z' fill='%23c9a24e'/%3E%3C/svg%3E">
+<style>
+:root{--bg:#07111f;--bg-2:#0a1828;--card:rgba(220,232,255,.035);--card-2:rgba(220,232,255,.065);--line:rgba(201,162,78,.2);--line-2:rgba(201,162,78,.45);--gold:#c9a24e;--gold-2:#e6c682;--gold-3:#8e6f2e;--ink:#eef2f8;--ink-2:#b8c3d4;--ink-3:#7c899e;--water:#6fb7e0;--ease:cubic-bezier(.22,1,.36,1);--serif:'Lora',Georgia,serif;--sans:'Inter',system-ui,sans-serif;color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16.5px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+::selection{background:var(--gold);color:var(--bg)}
+.progress{position:fixed;top:0;left:0;height:2px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--gold-3),var(--gold-2));z-index:60}
+.topbar{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px clamp(16px,4vw,48px);transition:background .5s var(--ease),border-color .5s;border-bottom:1px solid transparent}
+.topbar.scrolled{background:rgba(7,17,31,.85);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:var(--line)}
+.brand{font-family:var(--serif);font-weight:600;font-size:15px;color:var(--gold-2);text-decoration:none;display:flex;align-items:center;gap:10px;white-space:nowrap}
+.brand svg{width:14px;height:18px;color:var(--gold)}
+.navlinks{display:flex;gap:6px}
+.navlinks a{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2);text-decoration:none;padding:8px 12px;border-radius:99px;transition:all .4s var(--ease)}
+.navlinks a:hover,.navlinks a.on{color:var(--bg);background:var(--gold)}
+section{position:relative;padding:clamp(90px,12vh,130px) clamp(16px,6vw,96px)}
+.wrap{max-width:1080px;margin:0 auto}
+.narrow{max-width:780px}
+.kicker{font-size:12px;font-weight:600;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);display:flex;align-items:center;gap:14px;margin-bottom:20px}
+.kicker::before{content:"";width:36px;height:1px;background:var(--gold)}
+h1,h2,h3,h4{font-family:var(--serif);font-weight:600;line-height:1.12}
+h2{font-size:clamp(30px,4.4vw,52px);margin-bottom:22px}
+h2 em,h1 em{font-style:italic;color:var(--gold-2);font-weight:500}
+.lead{font-family:var(--serif);font-size:clamp(18px,1.9vw,22px);color:var(--ink-2);line-height:1.55}
+p{color:var(--ink-2)}
+p+p{margin-top:14px}
+.rv{opacity:0;transform:translateY(28px);filter:blur(6px);transition:opacity 1s var(--ease),transform 1s var(--ease),filter 1s var(--ease);transition-delay:calc(var(--d,0)*80ms)}
+.rv.in{opacity:1;transform:none;filter:none}
+.s-navy{background:radial-gradient(120% 80% at 80% 0%,#12294a 0%,var(--bg-2) 55%,var(--bg) 100%)}
+section+section::before{content:"";position:absolute;top:0;left:50%;transform:translateX(-50%);width:min(1080px,90%);height:1px;background:linear-gradient(90deg,transparent,var(--line-2),transparent)}
+
+/* hero */
+#topo{min-height:100vh;min-height:100svh;display:flex;align-items:center;background:radial-gradient(70% 60% at 75% 35%,#12294a 0%,var(--bg) 70%);overflow:hidden}
+#topo .frame{position:absolute;inset:clamp(12px,2.4vw,32px);border:1px solid var(--line-2);pointer-events:none}
+.hero{display:grid;grid-template-columns:1.3fr 1fr;gap:50px;align-items:center;width:100%}
+.hero h1{font-size:clamp(44px,7vw,92px);line-height:1;letter-spacing:-.01em}
+.hero .tagline{margin-top:26px;font-family:var(--serif);font-style:italic;font-size:clamp(19px,2.1vw,25px);color:var(--ink);max-width:560px}
+.hero .meta{margin-top:30px;display:flex;flex-wrap:wrap;gap:8px}
+.tag{display:inline-block;font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:5px 11px;border-radius:99px;border:1px solid var(--line-2);color:var(--gold-2);white-space:nowrap}
+.hero-in>*{opacity:0;transform:translateY(22px);animation:heroIn 1.3s var(--ease) forwards}
+.hero-in>*:nth-child(2){animation-delay:.15s}.hero-in>*:nth-child(3){animation-delay:.3s}.hero-in>*:nth-child(4){animation-delay:.45s}
+@keyframes heroIn{to{opacity:1;transform:none}}
+.phone{justify-self:center;width:min(270px,70vw);aspect-ratio:9/17;border-radius:34px;border:1px solid var(--line-2);background:linear-gradient(170deg,#163256,#0a1828);position:relative;box-shadow:0 0 0 10px rgba(7,17,31,.7),0 0 0 11px var(--line),0 50px 100px -40px #000;padding:46px 20px 24px;display:flex;flex-direction:column;gap:14px;opacity:0;animation:heroIn 1.6s var(--ease) .5s forwards;transform:translateY(20px)}
+.phone .bars{position:absolute;top:16px;left:18px;right:18px;display:flex;gap:4px}
+.phone .bars i{flex:1;height:2.5px;border-radius:2px;background:rgba(255,255,255,.2);overflow:hidden;position:relative}
+.phone .bars i::after{content:"";position:absolute;inset:0;background:var(--gold-2);transform-origin:0 50%;transform:scaleX(0);animation:fillbar 21s linear infinite;animation-delay:calc(var(--k)*3s)}
+@keyframes fillbar{0%{transform:scaleX(0)}14.28%{transform:scaleX(1)}100%{transform:scaleX(1)}}
+.phone .q{font-family:var(--serif);font-size:18px;line-height:1.3;color:var(--ink);text-align:center;margin-top:30px}
+.phone .poll{background:rgba(255,255,255,.95);border-radius:14px;overflow:hidden;color:#111;font-weight:700;font-size:14px}
+.phone .poll div{display:flex;justify-content:space-between;padding:12px 14px;position:relative}
+.phone .poll div+div{border-top:1px solid #e5e5e5}
+.phone .poll div span{position:relative;z-index:1}
+.phone .poll div::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#f4d58a,#e6c682);transform-origin:0 50%;transform:scaleX(0);animation:vote 6s var(--ease) infinite}
+.phone .poll div:nth-child(1)::before{--w:.72}.phone .poll div:nth-child(2)::before{--w:.28}
+@keyframes vote{0%,20%{transform:scaleX(0)}45%,85%{transform:scaleX(var(--w))}100%{transform:scaleX(0)}}
+.phone .box{margin-top:auto;background:rgba(255,255,255,.95);border-radius:14px;padding:12px;text-align:center;color:#111}
+.phone .box b{display:block;font-size:12px;font-weight:700}
+.phone .box span{display:block;margin-top:8px;background:#eee;border-radius:8px;padding:8px;font-size:11px;color:#888}
+
+/* direcionamento */
+.statement{margin:34px 0;padding:28px 32px;border-radius:16px;border:1px solid var(--gold);background:linear-gradient(135deg,rgba(201,162,78,.16),rgba(201,162,78,.03));font-family:var(--serif);font-size:clamp(20px,2.3vw,27px);font-weight:600;color:var(--ink);line-height:1.4}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:26px;transition:border-color .4s,transform .6s var(--ease)}
+.card:hover{border-color:var(--line-2)}
+.card h3{font-size:21px;margin-bottom:14px}
+.dlist{list-style:none;display:grid;gap:10px}
+.dlist li{position:relative;padding-left:24px;color:var(--ink-2);font-size:15.5px}
+.dlist li::before{content:"";position:absolute;left:2px;top:7px;width:8px;height:11px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:var(--gold)}
+
+/* days */
+.days-nav{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin:34px 0 22px;position:sticky;top:64px;z-index:20;padding:10px 0;background:linear-gradient(var(--bg) 70%,transparent)}
+.dn{border:1px solid var(--line);border-radius:14px;padding:12px 10px;text-align:left;background:var(--bg-2);transition:all .45s var(--ease);position:relative}
+.dn i{font-style:normal;display:block;font-size:10px;font-weight:700;letter-spacing:.16em;color:var(--gold-3)}
+.dn b{display:block;font-family:var(--serif);font-size:15px;color:var(--ink-2);line-height:1.2;margin-top:4px;font-weight:600}
+.dn:hover{border-color:var(--line-2)}
+.dn.on{background:var(--gold);border-color:var(--gold)}
+.dn.on i,.dn.on b{color:var(--bg)}
+.dn.done::after{content:"";position:absolute;top:10px;right:10px;width:8px;height:8px;border-radius:50%;background:var(--water);box-shadow:0 0 10px var(--water)}
+.day-stage{display:grid;overflow-x:clip}
+.day{grid-area:1/1;opacity:0;transform:translateX(24px);filter:blur(4px);transition:all .6s var(--ease);pointer-events:none;visibility:hidden}
+.day.on{opacity:1;transform:none;filter:none;pointer-events:auto;visibility:visible}
+.day-head{display:grid;grid-template-columns:1fr auto;gap:20px;align-items:end;margin-bottom:22px}
+.day-head .n{font-size:12px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--gold)}
+.day-head h3{font-size:clamp(28px,3.4vw,42px);margin-top:6px}
+.day-head p{margin-top:10px;font-family:var(--serif);font-size:18px;max-width:760px}
+.mark{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:600;color:var(--ink-2);border:1px solid var(--line-2);border-radius:99px;padding:10px 16px;transition:all .4s var(--ease);white-space:nowrap}
+.mark .bx{width:18px;height:18px;border:1px solid var(--gold-3);border-radius:5px;display:grid;place-items:center}
+.mark .bx svg{width:11px;height:11px;opacity:0;color:var(--bg)}
+.mark.done{background:rgba(111,183,224,.1);border-color:var(--water);color:var(--ink)}
+.mark.done .bx{background:var(--water);border-color:var(--water)}
+.mark.done .bx svg{opacity:1}
+.qs{display:grid;gap:10px}
+.qi{display:grid;grid-template-columns:40px 1fr auto;gap:16px;align-items:center;padding:16px 18px;border:1px solid var(--line);border-radius:14px;background:var(--card);transition:all .45s var(--ease)}
+.qi:hover{border-color:var(--line-2);background:var(--card-2)}
+.qi .num{font-family:var(--serif);font-size:20px;font-weight:600;color:var(--gold)}
+.qi .txt{font-family:var(--serif);font-size:clamp(17px,1.8vw,20px);color:var(--ink);line-height:1.4}
+.qi .fmt{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;align-items:center}
+.fmt .ty{font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:3px 9px;border-radius:99px;background:rgba(111,183,224,.12);color:var(--water)}
+.fmt .op{font-size:12px;color:var(--ink-3)}
+.copy{font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);border:1px solid var(--line);border-radius:99px;padding:8px 12px;transition:all .35s var(--ease);white-space:nowrap}
+.copy:hover{color:var(--ink);border-color:var(--line-2)}
+.copy.ok{color:var(--bg);background:var(--gold);border-color:var(--gold)}
+.caixa{margin-top:16px;display:grid;grid-template-columns:1fr auto;gap:16px;align-items:center;padding:22px 24px;border-radius:16px;border:1px solid var(--gold);background:linear-gradient(135deg,rgba(201,162,78,.15),rgba(201,162,78,.03))}
+.caixa small{display:block;font-size:11px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
+.caixa b{display:block;font-family:var(--serif);font-size:clamp(19px,2.1vw,24px);color:var(--ink);margin-top:6px;font-weight:600;line-height:1.3}
+.cta7{margin-top:16px;padding:22px 24px;border-radius:16px;border:1px dashed var(--line-2)}
+.cta7 small{display:block;font-size:11px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-bottom:6px}
+.day-nav{display:flex;justify-content:space-between;margin-top:22px}
+.day-nav button{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2);border:1px solid var(--line-2);border-radius:99px;padding:11px 18px;transition:all .4s var(--ease)}
+.day-nav button:hover{background:var(--gold);color:var(--bg);border-color:var(--gold)}
+.day-nav button:disabled{visibility:hidden}
+.tip{margin-top:26px;font-size:13.5px;color:var(--ink-3);border-left:2px solid var(--line-2);padding-left:14px;max-width:820px}
+.tip b{color:var(--ink-2)}
+
+/* direct */
+.deep{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:20px}
+.deep .card{padding:20px;font-family:var(--serif);font-size:18px;color:var(--ink);display:flex;gap:14px;align-items:baseline}
+.deep .card i{font-style:normal;font-family:var(--sans);font-size:12px;font-weight:700;color:var(--gold)}
+.cross{margin-top:22px;border:1px solid var(--line-2);border-radius:18px;overflow:hidden;background:var(--card)}
+.cr{display:grid;grid-template-columns:230px 1fr auto;gap:18px;align-items:center;padding:16px 22px;border-bottom:1px solid var(--line);transition:background .4s}
+.cr:last-child{border-bottom:0}
+.cr:hover{background:var(--card-2)}
+.cr .k{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
+.cr .k span{color:var(--ink-3);margin:0 4px}
+.cr .v{font-family:var(--serif);font-size:18px;color:var(--ink);line-height:1.4}
+
+/* leitura */
+.dims{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px;margin-top:20px}
+.dim{border:1px solid var(--line);border-radius:14px;padding:20px;background:var(--card);transition:all .5s var(--ease)}
+.dim:hover{border-color:var(--line-2);transform:translateY(-3px)}
+.dim b{display:block;font-family:var(--serif);font-size:19px;color:var(--ink);margin-bottom:6px}
+.dim p{font-size:15px}
+.delivs{counter-reset:d;display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}
+.delivs li{list-style:none;counter-increment:d;display:grid;grid-template-columns:36px 1fr;gap:10px;align-items:baseline;padding:16px 18px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);font-size:15.5px}
+.delivs li::before{content:"0" counter(d);font-family:var(--serif);font-weight:600;color:var(--gold)}
+#diretriz{text-align:center;background:radial-gradient(60% 55% at 50% 45%,#12294a 0%,var(--bg) 72%)}
+#diretriz .big{font-family:var(--serif);font-size:clamp(28px,4vw,50px);line-height:1.22;color:var(--ink);max-width:920px;margin:0 auto;font-weight:600}
+#diretriz .big em{color:var(--gold-2);font-style:italic;font-weight:500}
+#diretriz p{max-width:720px;margin:30px auto 0;font-size:17px}
+.word{display:inline-block;opacity:.14;transition:opacity .6s var(--ease)}
+.word.on{opacity:1}
+.sig{margin-top:44px;font-size:12px;font-weight:600;letter-spacing:.3em;text-transform:uppercase;color:var(--gold)}
+
+@media (max-width:900px){
+  .navlinks{display:none}
+  .hero,.grid-2,.delivs{grid-template-columns:1fr}
+  .phone{order:-1;width:min(220px,60vw);margin-top:30px}
+  .days-nav{grid-template-columns:repeat(7,minmax(64px,1fr));overflow-x:auto;top:56px}
+  .dn b{display:none}
+  .dn i{font-size:11px}
+  .deep{grid-template-columns:1fr}
+  .cr{grid-template-columns:1fr auto;gap:8px}
+  .cr .k{grid-column:1/-1}
+  .day-head{grid-template-columns:1fr}
+  .qi{grid-template-columns:30px 1fr;gap:12px}
+  .qi .copy{grid-column:2;justify-self:start}
+  .caixa{grid-template-columns:1fr}
+  .caixa .copy{justify-self:start}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.rv{opacity:1;transform:none;filter:none}}
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<header class="topbar" id="topbar">
+  <a href="#topo" class="brand" data-go><svg viewBox="0 0 16 20" fill="currentColor"><path d="M8 0C8 0 0 9.5 0 13.5a8 8 0 0 0 16 0C16 9.5 8 0 8 0Z"/></svg>Pesquisa M.E.N.T.E.</a>
+  <nav class="navlinks" id="navlinks">
+    <a href="#direcao" data-go>Direção</a><a href="#stories" data-go>7 dias</a><a href="#direct" data-go>Direct</a><a href="#leitura" data-go>Leitura</a>
+  </nav>
+</header>
+
+<main>
+<section id="topo">
+  <div class="frame"></div>
+  <div class="wrap hero">
+    <div class="hero-in">
+      <div class="kicker">Planejamento estratégico · 7 dias</div>
+      <h1>Pesquisa de<br><em>audiência</em></h1>
+      <div class="tagline">Investigar como emoções, crenças e padrões de comportamento influenciam as decisões financeiras e reverberam nas demais áreas da vida.</div>
+      <div class="meta"><span class="tag">Método M.E.N.T.E.</span><span class="tag">Stories + caixinhas + Direct</span><span class="tag">39 perguntas · 7 caixinhas</span></div>
+    </div>
+    <div class="phone" aria-hidden="true">
+      <div class="bars"><i style="--k:0"></i><i style="--k:1"></i><i style="--k:2"></i><i style="--k:3"></i><i style="--k:4"></i><i style="--k:5"></i><i style="--k:6"></i></div>
+      <div class="q">Você já comprou algo simplesmente para aliviar um sentimento ruim?</div>
+      <div class="poll"><div><span>Sim</span><span>72%</span></div><div><span>Não</span><span>28%</span></div></div>
+      <div class="box"><b>Qual é o seu maior conflito emocional quando o assunto é dinheiro?</b><span>Escreva algo…</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="direcao" class="s-navy">
+  <div class="wrap">
+    <div class="narrow">
+      <div class="kicker rv">01 · Direcionamento</div>
+      <h2 class="rv">O que queremos <em>descobrir</em></h2>
+      <p class="lead rv">A pesquisa deve revelar como a vida emocional da audiência interfere na forma como ela decide, consome, administra dinheiro, se relaciona, trabalha e conduz a própria vida.</p>
+      <p class="rv" style="margin-top:16px">As emoções não entram como um tema complementar. Elas são o fio condutor dos sete dias. O financeiro tem papel central na investigação, mas será analisado como parte de um contexto humano mais amplo.</p>
+    </div>
+    <div class="statement rv">As emoções influenciam as decisões. As decisões constroem resultados, financeiros e pessoais.</div>
+    <div class="grid-2">
+      <div class="card rv" style="--d:0"><h3>Objetivos da semana</h3><ul class="dlist">
+        <li>Identificar emoções que mais influenciam decisões e comportamentos.</li>
+        <li>Mapear padrões financeiros associados a ansiedade, medo, culpa, insegurança e impulsividade.</li>
+        <li>Entender como crenças e experiências familiares moldam a relação com dinheiro.</li>
+        <li>Investigar impactos nos relacionamentos, autoestima, trabalho e qualidade de vida.</li>
+        <li>Descobrir dores, desejos e a transformação que a audiência mais valoriza.</li></ul></div>
+      <div class="card rv" style="--d:1"><h3>Como executar</h3>
+        <p>Usar enquetes para gerar volume de respostas, caixas de perguntas para aprofundar percepções e conversas no Direct para investigar histórias reais. A linguagem deve ser simples, acolhedora e sem induzir respostas.</p>
+        <p>A equipe deve registrar respostas recorrentes, expressões utilizadas pelo público, situações concretas e contradições percebidas. O objetivo não é apenas medir interesse: é compreender a realidade da audiência.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="stories">
+  <div class="wrap">
+    <div class="narrow">
+      <div class="kicker rv">02 · Pesquisa nos stories</div>
+      <h2 class="rv">Sete dias, <em>um tema por dia</em></h2>
+      <p class="lead rv">Cada dia tem quatro ou cinco perguntas para enquete e uma caixinha. Ao lado de cada pergunta deixei o formato de figurinha sugerido e um botão para copiar o texto. Marque o dia quando ele for publicado.</p>
+    </div>
+    <div class="days-nav" id="daysNav"></div>
+    <div class="day-stage" id="dayStage"></div>
+    <p class="tip rv"><b>Sobre os formatos:</b> a figurinha de enquete do Instagram aceita até 4 opções. A pergunta do Dia 1 com seis emoções precisa ir em dois stories (3 + 3), ou vira caixinha. Os formatos e as opções são sugestões; o texto das perguntas é o do escopo.</p>
+  </div>
+</section>
+
+<section id="direct" class="s-navy">
+  <div class="wrap">
+    <div class="narrow">
+      <div class="kicker rv">03 · Aprofundamento</div>
+      <h2 class="rv">Como conduzir as conversas <em>no Direct</em></h2>
+      <p class="lead rv">As respostas dos stories indicam temas. As conversas no Direct revelam contexto, intensidade e significado. Quando alguém trouxer uma dor relevante, a equipe deve aprofundar sem transformar a conversa em interrogatório.</p>
+    </div>
+    <h3 class="rv" style="margin-top:40px;font-family:var(--sans);font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)">Perguntas para aprofundar</h3>
+    <div class="deep" id="deep"></div>
+    <h3 class="rv" style="margin-top:44px;font-family:var(--sans);font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)">Perguntas cruzadas para revelar conexões</h3>
+    <div class="cross rv" id="cross"></div>
+  </div>
+</section>
+
+<section id="leitura">
+  <div class="wrap">
+    <div class="narrow">
+      <div class="kicker rv">04 · Leitura dos resultados</div>
+      <h2 class="rv">O que precisamos <em>descobrir</em></h2>
+      <p class="lead rv">Ao final dos sete dias, consolidar os achados em uma leitura estratégica. Não basta contar votos: é necessário identificar padrões, contradições, intensidade das dores e linguagem espontânea da audiência.</p>
+    </div>
+    <h3 class="rv" style="margin-top:40px;font-family:var(--sans);font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)">Dimensões de análise</h3>
+    <div class="dims" id="dims"></div>
+    <h3 class="rv" style="margin-top:44px;font-family:var(--sans);font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)">Entregáveis da pesquisa</h3>
+    <ol class="delivs">
+      <li class="rv">Mapa das principais dores emocionais e financeiras.</li>
+      <li class="rv">Lista de crenças e padrões comportamentais recorrentes.</li>
+      <li class="rv">Principais consequências percebidas nas demais áreas da vida.</li>
+      <li class="rv">Desejos, objetivos e transformações mais mencionados.</li>
+      <li class="rv">Banco de frases reais da audiência para orientar comunicação e conteúdo.</li>
+      <li class="rv">Hipóteses de módulos, aulas e exercícios que precisam ser aprofundados no produto.</li>
+    </ol>
+  </div>
+</section>
+
+<section id="diretriz">
+  <div class="wrap">
+    <div class="kicker rv" style="justify-content:center">Diretriz final</div>
+    <div class="big" id="bigLine">A pesquisa não deve perguntar somente o que as pessoas fazem com o dinheiro. Deve investigar o que sentem, pensam e acreditam antes de tomar decisões que impactam o dinheiro e toda a vida.</div>
+    <p class="rv">Essa compreensão permitirá construir um Método M.E.N.T.E. conectado a problemas reais, com uma transformação que faça sentido para a audiência, sem reduzir o produto a um curso tradicional de educação financeira ou a um conteúdo genérico de desenvolvimento pessoal.</p>
+    <div class="sig rv">Método M.E.N.T.E. · Pesquisa de audiência</div>
+  </div>
+</section>
+</main>
+
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+(() => {
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let lenis = null;
+  if (window.Lenis && !reduce) { lenis = new Lenis({ duration: 1.2, easing: t => Math.min(1, 1.001 - Math.pow(2, -10 * t)) }); const raf = t => { lenis.raf(t); requestAnimationFrame(raf); }; requestAnimationFrame(raf); }
+  const goTo = id => { const el = document.getElementById(id); if (!el) return; lenis ? lenis.scrollTo(el, { duration: 1.5, offset: -10 }) : el.scrollIntoView({ behavior: 'smooth' }); };
+  $$('[data-go]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); goTo(a.getAttribute('href').slice(1)); }));
+  const topbar = $('#topbar'), prog = $('#progress'), links = $$('#navlinks a');
+  addEventListener('scroll', () => { const y = scrollY, h = document.documentElement.scrollHeight - innerHeight; topbar.classList.toggle('scrolled', y > 40); prog.style.transform = `scaleX(${h > 0 ? y / h : 0})`; }, { passive: true });
+  const secObs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) links.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id)); }), { rootMargin: '-45% 0px -45% 0px' });
+  $$('main > section').forEach(s => secObs.observe(s));
+  const copyBtn = (text) => { const b = document.createElement('button'); b.className = 'copy'; b.textContent = 'Copiar';
+    b.addEventListener('click', async () => { try { await navigator.clipboard.writeText(text); } catch (_) {} b.classList.add('ok'); b.textContent = 'Copiado'; setTimeout(() => { b.classList.remove('ok'); b.textContent = 'Copiar'; }, 1300); }); return b; };
+
+  const SN = ['Enquete', 'Sim · Não'];
+  const days = [
+    { t: 'Consciência emocional', o: 'Abrir a investigação pela relação que a pessoa tem com as próprias emoções. Descobrir se ela reconhece quando sentimentos influenciam suas escolhas.',
+      q: [['Você costuma perceber quando está agindo por impulso ou quando está tomando uma decisão consciente?', ['Enquete', 'Percebo na hora · Só percebo depois']],
+          ['Qual emoção mais influencia suas decisões hoje? (Ansiedade, medo, raiva, insegurança, culpa ou frustração.)', ['Enquete em 2 stories', 'Ansiedade · Medo · Raiva | Insegurança · Culpa · Frustração']],
+          ['Você sente que suas emoções muitas vezes acabam decidindo por você?', SN],
+          ['Já tomou alguma decisão importante e se arrependeu depois por ter agido no calor da emoção?', SN],
+          ['Em qual área da vida você sente que tem menos controle sobre suas reações?', ['Enquete', 'Dinheiro · Relacionamentos · Trabalho · Saúde']]],
+      c: 'Qual comportamento seu você gostaria de entender melhor?' },
+    { t: 'Emoções e dinheiro', o: 'Investigar como os estados emocionais interferem diretamente no comportamento financeiro e nas escolhas relacionadas ao dinheiro.',
+      q: [['Você já comprou algo simplesmente para aliviar um sentimento ruim?', SN],
+          ['Quando está ansioso ou frustrado, sua relação com dinheiro muda?', SN],
+          ['Você tem dificuldade de guardar dinheiro mesmo sabendo que deveria?', SN],
+          ['Já deixou de aproveitar uma oportunidade financeira por medo de arriscar?', SN],
+          ['Você sente culpa quando gasta consigo mesmo?', ['Enquete', 'Sim · Não · Às vezes']]],
+      c: 'Qual é o seu maior conflito emocional quando o assunto é dinheiro?' },
+    { t: 'Crenças e padrões que se repetem', o: 'Identificar crenças adquiridas, autossabotagem e comportamentos inconscientes, inclusive padrões aprendidos na família.',
+      q: [['Você acredita que dinheiro é algo difícil de conquistar?', SN],
+          ['Como era a relação da sua família com dinheiro quando você era criança?', ['Enquete', 'Faltava · Dava conta · Sobrava · Era tabu']],
+          ['Você percebe que repete algum comportamento dos seus pais?', SN],
+          ['Já sentiu que estava perto de conquistar algo, mas acabou se sabotando?', SN],
+          ['Você acredita que merece ter uma vida melhor do que a que tem hoje?', SN]],
+      c: 'Qual pensamento você sente que mais limita sua vida?' },
+    { t: 'Emoções nos relacionamentos', o: 'Compreender como padrões emocionais afetam relações pessoais, limites, conflitos e decisões financeiras compartilhadas.',
+      q: [['Você tem dificuldade de dizer não para pessoas que ama?', SN],
+          ['Já comprometeu sua vida financeira para agradar ou ajudar alguém?', SN],
+          ['Você evita conversas difíceis para não gerar conflitos?', SN],
+          ['Suas emoções já fizeram você permanecer em situações que sabia que não eram boas?', SN],
+          ['O quanto sua relação com dinheiro interfere nos seus relacionamentos?', ['Slider', 'escala de 0 a 100']]],
+      c: 'Qual situação nos seus relacionamentos você gostaria de aprender a lidar melhor?' },
+    { t: 'Autoestima, merecimento e decisões', o: 'Investigar a relação entre percepção de valor pessoal, segurança, merecimento e escolhas que afetam a vida financeira e pessoal.',
+      q: [['Você tem dificuldade de reconhecer o próprio valor?', SN],
+          ['Já aceitou menos do que merecia por medo de perder uma oportunidade?', SN],
+          ['Você se compara frequentemente com outras pessoas?', SN],
+          ['Sente dificuldade de cobrar, negociar ou defender aquilo em que acredita?', SN],
+          ['Você acredita que sua autoestima influencia suas decisões financeiras?', SN]],
+      c: 'Em qual situação você sente que acaba se diminuindo?' },
+    { t: 'O preço emocional de viver no automático', o: 'Identificar as consequências acumuladas dos padrões emocionais nas diferentes áreas da vida e o custo de continuar repetindo-os.',
+      q: [['Você sente que está vivendo a vida que gostaria ou apenas resolvendo problemas?', ['Enquete', 'Vivendo · Só resolvendo problemas']],
+          ['Quanto da sua energia mental é consumida por preocupações financeiras?', ['Slider', 'escala de 0 a 100']],
+          ['Já deixou de viver experiências importantes por medo ou insegurança?', SN],
+          ['Você sente que seus problemas financeiros afetam sua tranquilidade e seus relacionamentos?', SN],
+          ['O que mais tem tirado sua paz atualmente?', ['Enquete', 'Dinheiro · Relações · Trabalho · Saúde']]],
+      c: 'Se pudesse mudar uma coisa na sua vida hoje, o que seria?' },
+    { t: 'Consciência e transformação', o: 'Compreender o que a audiência deseja transformar e validar a proposta central do Método M.E.N.T.E.',
+      q: [['Você acredita que mudar sua vida financeira também exige mudar sua maneira de pensar e reagir?', SN],
+          ['Se pudesse identificar os padrões emocionais que prejudicam suas decisões, gostaria de fazer isso?', SN],
+          ['O que seria mais importante para você: ter mais controle emocional, melhorar sua vida financeira ou construir relações mais saudáveis?', ['Enquete', 'Controle emocional · Vida financeira · Relações saudáveis']],
+          ['Você sente que precisa mudar alguma coisa dentro de você para viver uma realidade diferente?', SN]],
+      c: 'O que você gostaria de transformar na sua vida, mas ainda não conseguiu?',
+      cta: 'Convidar a audiência a enviar a palavra MENTE no Direct para aprofundar a pesquisa e compartilhar o que gostaria de transformar. O convite deve soar como uma conversa, não como uma oferta antecipada.' }
+  ];
+  const KEY = 'mente-pesquisa-done';
+  let done = []; try { done = JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (_) {}
+  const nav = $('#daysNav'), stage = $('#dayStage');
+  const tick = '<svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.6"><path d="m2.5 7.5 3 3 6-7"/></svg>';
+  const navBtns = days.map((d, i) => {
+    const b = document.createElement('button'); b.className = 'dn' + (done.includes(i) ? ' done' : '');
+    b.innerHTML = `<i>Dia ${i + 1}</i><b>${d.t}</b>`; b.addEventListener('click', () => show(i)); nav.appendChild(b);
+    const el = document.createElement('article'); el.className = 'day';
+    el.innerHTML = `<div class="day-head"><div><div class="n">Dia ${i + 1} · pesquisa nos stories</div><h3>${d.t}</h3><p>${d.o}</p></div>
+      <button class="mark${done.includes(i) ? ' done' : ''}"><span class="bx">${tick}</span><span class="lb">${done.includes(i) ? 'Publicado' : 'Marcar como publicado'}</span></button></div>
+      <div class="qs"></div>
+      <div class="caixa"><div><small>Caixinha do dia</small><b>${d.c}</b></div></div>
+      ${d.cta ? `<div class="cta7"><small>CTA sugerido · Dia 7</small><p>${d.cta}</p></div>` : ''}
+      <div class="day-nav"><button data-dir="-1" ${i === 0 ? 'disabled' : ''}>← Dia ${i}</button><button data-dir="1" ${i === days.length - 1 ? 'disabled' : ''}>Dia ${i + 2} →</button></div>`;
+    const qs = $('.qs', el);
+    d.q.forEach(([q, f], k) => {
+      const row = document.createElement('div'); row.className = 'qi';
+      row.innerHTML = `<span class="num">${k + 1}</span><div><div class="txt">${q}</div><div class="fmt"><span class="ty">${f[0]}</span><span class="op">${f[1]}</span></div></div>`;
+      row.appendChild(copyBtn(q)); qs.appendChild(row);
+    });
+    $('.caixa', el).appendChild(copyBtn(d.c));
+    const mk = $('.mark', el);
+    mk.addEventListener('click', () => {
+      const on = !done.includes(i); done = on ? [...done, i] : done.filter(x => x !== i);
+      try { localStorage.setItem(KEY, JSON.stringify(done)); } catch (_) {}
+      mk.classList.toggle('done', on); $('.lb', mk).textContent = on ? 'Publicado' : 'Marcar como publicado'; b.classList.toggle('done', on);
+    });
+    $$('.day-nav button', el).forEach(x => x.addEventListener('click', () => { show(i + +x.dataset.dir); goTo('stories'); }));
+    stage.appendChild(el); return b;
+  });
+  const dayEls = $$('.day', stage);
+  function show(i) { navBtns.forEach((b, j) => b.classList.toggle('on', j === i)); dayEls.forEach((d, j) => d.classList.toggle('on', j === i)); }
+  show(0);
+
+  const deep = ['Por que você acredita que essa situação acontece?', 'Há quanto tempo isso se repete?', 'Como isso afeta sua vida financeira?', 'Como isso interfere em outras áreas da sua vida?', 'O que você já tentou fazer para mudar?', 'O que gostaria de conseguir transformar?'];
+  deep.forEach((q, i) => { const c = document.createElement('div'); c.className = 'card rv'; c.style.setProperty('--d', i % 3); c.innerHTML = `<i>0${i + 1}</i><span>${q}</span>`; $('#deep').appendChild(c); });
+  const cross = [['Ansiedade', 'dinheiro', 'Você já gastou ou tomou uma decisão financeira para aliviar uma emoção?'], ['Relacionamentos', 'dinheiro', 'Você já assumiu responsabilidades financeiras que não eram suas para evitar conflito ou decepcionar alguém?'], ['Autoestima', 'dinheiro', 'Sua percepção de valor influencia quanto você cobra, negocia ou aceita receber?'], ['Família', 'dinheiro', 'Você identifica comportamentos financeiros que aprendeu em casa e continua repetindo?'], ['Medo', 'oportunidades', 'O medo de errar ou perder dinheiro já impediu você de avançar?'], ['Dinheiro', 'liberdade', 'Sua situação financeira limita escolhas ou experiências que gostaria de viver?']];
+  cross.forEach(([a, b, q]) => { const r = document.createElement('div'); r.className = 'cr'; r.innerHTML = `<div class="k">${a}<span>×</span>${b}</div><div class="v">${q}</div>`; r.appendChild(copyBtn(q)); $('#cross').appendChild(r); });
+  const dims = [['Emoções predominantes', 'Quais sentimentos aparecem com mais frequência e em quais situações?'], ['Decisões financeiras', 'Quais comportamentos surgem associados a ansiedade, medo, culpa, insegurança ou impulsividade?'], ['Crenças e origem', 'Quais ideias sobre dinheiro, merecimento e sucesso foram aprendidas e continuam sendo reproduzidas?'], ['Relacionamentos', 'Como limites, necessidade de aprovação e medo de conflito afetam escolhas pessoais e financeiras?'], ['Autoestima e identidade', 'Onde a pessoa se diminui, se compara ou sente que não merece avançar?'], ['Consequências', 'Quais impactos aparecem na tranquilidade, liberdade, família, trabalho e qualidade de vida?'], ['Transformação desejada', 'O que a audiência quer mudar, e como descreve essa mudança com as próprias palavras?']];
+  dims.forEach(([t, d], i) => { const c = document.createElement('div'); c.className = 'dim rv'; c.style.setProperty('--d', i % 3); c.innerHTML = `<b>${t}</b><p>${d}</p>`; $('#dims').appendChild(c); });
+
+  const big = $('#bigLine');
+  big.innerHTML = big.textContent.split(/(\s+)/).map(w => /^\s+$/.test(w) || !w ? w : `<span class="word">${w}</span>`).join('');
+  const words = $$('.word', big);
+  if (reduce) words.forEach(w => w.classList.add('on'));
+  else new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting) { words.forEach((w, k) => setTimeout(() => w.classList.add('on'), k * 40)); o.disconnect(); } }), { threshold: .5 }).observe(big);
+
+  const rvObs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); rvObs.unobserve(e.target); } }), { threshold: .1 });
+  $$('.rv').forEach(el => rvObs.observe(el));
+})();
+</script>
+</body>
+</html>
